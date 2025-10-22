@@ -113,7 +113,18 @@
   var tompositif = 'Mau';
   var tomnegatif = 'Tidak';
     
-    async function menuju(){pesanwhatsapp = "Makasii Sudah Ucapkan " + nama + " ultah ><";await swals.fire('OK!', 'Kirim jawabannya ke WhatsApp Adek, ya!', 'success');window.location = "https://wa.me/qr/A4HNNS7J235VN1" + pesanwhatsapp;}
+    async function menuju(){
+      // Buat pesan yang akan dikirim (gunakan window.nama jika tersedia)
+      var pesanwhatsapp = "Makasii Sudah Ucapkan " + (window.nama || '') + " ultah ><";
+      // Tampilkan konfirmasi singkat, lalu langsung navigasi ke WhatsApp saat pengguna klik OK
+      await swals.fire('OK!', 'Kirim jawabannya ke WhatsApp Adek, ya!', 'success');
+      // Nomor tujuan dalam format internasional (Indonesia): 082347510592 -> 6282347510592
+      var phone = '6282347510592';
+      var encoded = encodeURIComponent(pesanwhatsapp);
+      var url = 'https://wa.me/' + phone + '?text=' + encoded;
+      // Navigasi langsung ke WhatsApp pada tab yang sama
+      window.location = url;
+    }
 </script>
 <script src="https://feeldreams.github.io/heihbd/script.js"></script>
 <!-- Sampai Sini -->
